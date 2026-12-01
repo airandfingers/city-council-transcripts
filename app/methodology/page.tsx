@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AIDisclaimer from "@/app/components/AIDisclaimer";
 import { CONTACT_EMAIL } from "@/app/lib/siteUrl";
+import { CITY_MATURITY, MATURITY_LEVELS, highestLevelReached, type MaturityLevel } from "@/app/lib/pipelineMaturity";
 
 export const metadata: Metadata = {
   title: "How we make this",
@@ -114,6 +115,43 @@ export default function MethodologyPage() {
             about the audio or picture is altered.
           </li>
         </ul>
+      </Section>
+
+      <Section id="maturity" title="How far along each city is">
+        <p>
+          Each city is labeled with a level from 1 to 4. A city starts at level 1 when we add it and
+          moves up only when it meets the written criteria below. We set the bar on purpose to be
+          conservative: no city is above level {highestLevelReached()} today, and every level, the top one included, is
+          still automated transcription and AI summaries that can be wrong.
+        </p>
+        <ol className="space-y-3 list-none pl-0">
+          {([1, 2, 3, 4] as MaturityLevel[]).map((lvl) => {
+            const info = MATURITY_LEVELS[lvl];
+            const cities = Object.entries(CITY_MATURITY)
+              .filter(([, c]) => c.level === lvl)
+              .map(([key]) =>
+                key
+                  .split("/")[1]
+                  .split("-")
+                  .map((w) => w[0].toUpperCase() + w.slice(1))
+                  .join(" "),
+              );
+            return (
+              <li key={lvl} className="rounded-md border border-gray-200 dark:border-gray-700 p-3">
+                <p className="font-semibold text-gray-900 dark:text-gray-100">
+                  Level {lvl}: {info.name}
+                </p>
+                <p>{info.short}</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">
+                  To reach it: {info.criteria}
+                </p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">
+                  {cities.length ? `Cities: ${cities.join(", ")}.` : "No city is at this level yet."}
+                </p>
+              </li>
+            );
+          })}
+        </ol>
       </Section>
 
       <Section id="corrections" title="Corrections">

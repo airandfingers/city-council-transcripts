@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { CityDirectoryEntry } from "@/app/lib/cityData";
+import { MaturityTag } from "@/app/components/MaturityBadge";
+import { cityMaturity } from "@/app/lib/pipelineMaturity";
 
 export type CityCardProps = {
   city: CityDirectoryEntry;
@@ -24,6 +26,7 @@ export default function CityCard({ city }: CityCardProps) {
           →
         </span>
       </div>
+      <MaturityTag level={cityMaturity(city.stateCode, city.slug).level} className="self-start mb-2" />
       <p className="text-gray-600 dark:text-gray-400">{city.summary}</p>
       <span className="inline-block mt-auto pt-3 text-sm font-medium text-blue-600 dark:text-blue-400">
         Meetings and topics
