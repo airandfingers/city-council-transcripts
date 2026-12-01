@@ -21,7 +21,7 @@ export default function PrivacyPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-8">
       <h1 className="text-3xl font-bold mb-2">Privacy</h1>
-      <p className="text-sm text-gray-500 mb-8">Last updated: October 30, 2026</p>
+      <p className="text-sm text-gray-500 mb-8">Last updated: December 1, 2026</p>
 
       <Section title="The short version">
         <p>
@@ -42,7 +42,12 @@ export default function PrivacyPage() {
           Vercel hosts the site, Neon hosts the database and Resend delivers our email. Hosts keep routine server
           logs, which can include IP addresses.
         </p>
-        <p>Links to meeting videos go to YouTube or the city&apos;s own site, whose privacy policies apply there.</p>
+        <p>
+          When a meeting&apos;s video is on YouTube, its page shows YouTube&apos;s video player, which loads from
+          YouTube as soon as you open the page (not only when you press play), so YouTube receives your visit and
+          may set its own cookies. Other meeting videos play from the city&apos;s own video host (such as Granicus) in
+          the same way. Their privacy policies apply to what they collect.
+        </p>
       </Section>
 
       <Section title="Your choices">

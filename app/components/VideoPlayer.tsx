@@ -71,6 +71,7 @@ function Mp4Player({ videoUrl }: { videoUrl: string }) {
   return (
     <video
       ref={videoRef}
+      aria-label="Meeting video"
       controls
       className="w-full rounded-lg bg-black"
       preload="metadata"
