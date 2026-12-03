@@ -34,6 +34,9 @@ import { CONTACT_EMAIL } from "@/app/lib/siteUrl";
 import { formatMeetingDate, titleIncludesDate, titleWithDate } from "@/app/lib/formatDate";
 import { scheduledBadgeNow } from "@/app/lib/upcoming";
 import ByMeetingDay from "@/app/components/ByMeetingDay";
+import MaturityBadge from "@/app/components/MaturityBadge";
+import PioneerNotice from "@/app/components/PioneerNotice";
+import { cityMaturity } from "@/app/lib/pipelineMaturity";
 
 /** Types to exclude from the tabbed panel (shown elsewhere or not useful as tabs) */
 const HIDDEN_SUMMARY_TYPES = new Set<string>(["PUBLIC_COMMENT_SUMMARY", "SUMMARY_BLOCK", "TLDR_BLOCK"]);
@@ -467,6 +470,8 @@ export default async function TranscriptPage({ params }: Props) {
         >
           {meeting.city.name}
         </Link>
+        {/* SITE-PIPELINE-MATURITY-001 */}
+        <MaturityBadge level={cityMaturity(meeting.city.stateCode, meeting.city.slug).level} cityName={meeting.city.name} />
 
         <span className="text-gray-400 dark:text-gray-500 select-none">/</span>
 
@@ -545,6 +550,19 @@ export default async function TranscriptPage({ params }: Props) {
             minute: "2-digit",
           })}
         </p>
+      )}
+
+      {cityMaturity(meeting.city.stateCode, meeting.city.slug).level === 1 && (
+        <PioneerNotice
+          className="-mt-4 mb-8"
+          cityKey={`${meeting.city.stateCode.toLowerCase()}/${meeting.city.slug}`}
+          cityName={meeting.city.name}
+          contactEmail={CONTACT_EMAIL}
+          sinceLabel={(() => {
+            const since = cityMaturity(meeting.city.stateCode, meeting.city.slug).since;
+            return since ? formatMeetingDate(new Date(`${since}T00:00:00Z`)) : null;
+          })()}
+        />
       )}
 
       {/* FEAT-MOMENT-CARD-001: opened at ?t= (from a video), say what that

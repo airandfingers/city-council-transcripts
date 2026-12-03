@@ -13,6 +13,10 @@ import MeetingFilter from "@/app/components/MeetingFilter";
 import TopicCard from "@/app/components/TopicCard";
 import SubscribeForm from "@/app/components/SubscribeForm";
 import AIDisclaimer from "@/app/components/AIDisclaimer";
+import MaturityBadge from "@/app/components/MaturityBadge";
+import PioneerNotice from "@/app/components/PioneerNotice";
+import { CONTACT_EMAIL } from "@/app/lib/siteUrl";
+import { cityMaturity } from "@/app/lib/pipelineMaturity";
 import { formatMeetingDate } from "@/app/lib/formatDate";
 import { annotateTextPlain } from "@/app/lib/citations";
 import { cityMeetingsPath, transcriptPath } from "@/app/lib/transcriptPath";
@@ -66,16 +70,30 @@ export default async function CityPage({ params }: Props) {
   // this set rather than raw status, since status alone isn't a safe
   // signal (see getUpcomingMeetingSlugs).
   const upcomingSlugs = getUpcomingMeetingSlugs(meetings, state);
+  const maturity = cityMaturity(cityData.stateCode, cityData.slug);
 
   return (
     <main className="p-8">
       <h1 className="text-3xl font-bold mb-1">
         {cityData.name}, {cityData.stateName}
       </h1>
+      <div className="mb-2">
+        <MaturityBadge level={maturity.level} cityName={cityData.name} />
+      </div>
       <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
         City Council meetings for {cityData.name} — plain-language summaries
         plus full transcripts and video.
       </p>
+
+      {maturity.level === 1 && (
+        <PioneerNotice
+          className="mb-6"
+          cityKey={`${cityData.stateCode.toLowerCase()}/${cityData.slug}`}
+          cityName={cityData.name}
+          contactEmail={CONTACT_EMAIL}
+          sinceLabel={maturity.since ? formatMeetingDate(new Date(`${maturity.since}T00:00:00Z`)) : null}
+        />
+      )}
 
       {cityData.recentMeetingsSummary ? (
         <div className="mb-6 rounded-lg border border-gray-200 dark:border-gray-700 p-4 max-w-prose">

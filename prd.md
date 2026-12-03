@@ -125,6 +125,36 @@ Owner request (2026-11-13): "maybe the TLDR toggles to Summary with a clever, lo
 - [x] Checked locally (Docker DB, bundled Chromium) collapsed and expanded
 
 **Files:** `app/components/TldrToggle.tsx` (new), `app/transcripts/[...slug]/page.tsx`.
+### SITE-PIPELINE-MATURITY-001 — Each city shows how far along its pipeline is
+
+**Status:** 🔄 In Progress (2026-12-01)
+
+**As a** reader
+**I want** to see how new and how tested a city's coverage is
+**So that** I know how much to trust its transcripts and summaries
+
+The user's direction (2026-12-01): rank how mature each city's pipeline is, explain the rank in a tooltip, give new cities a dismissable "pioneer" disclaimer, and be conservative about how good anything is.
+
+**Design:**
+- Four levels in `app/lib/pipelineMaturity.ts`: 1 Pioneer, 2 Developing, 3 Established, 4 Reviewed. Each has written criteria for moving up. A city missing from the map counts as level 1. Changing a level is a one-line PR, with no migration and no DB read.
+- Starting levels (conservative): Monterey Park, Seattle and Fort Collins are at 2; Montebello (8 meetings published) and Lake Oswego (live 2026-11-30) are at 1. No city is at 3 or 4. Last week's invented-votes fix (transcriber FIX-SUMMARY-PHANTOM-MOTIONS-001) is why nothing claims "Established".
+- Badge with a tap/click explanation (not hover-only, so it works on phones) on the city page header and on the meeting page next to the city breadcrumb. City cards show a plain tag, because a card is already a link.
+- Level-1 cities show a dismissable amber notice on the city and meeting pages. It renders visible in the ISR HTML and is hidden client-side from localStorage, so the pages stay static and add no Vercel reads.
+- `/methodology#maturity` lists the levels, their criteria, and which cities are at each one.
+
+**Requester conversion rule (to build when a city first leaves level 1; nothing is sent now):**
+- When a city moves from Pioneer to Developing, send one "now covered" email to each **confirmed** (`ACTIVE`) `CITY_COVERAGE_REQUEST` subscriber whose requested name matches the city. The email offers city updates with one click (they already double-opted in, so no second confirmation) and has the usual manage/unsubscribe link.
+- Never email `PENDING` (unconfirmed) requests. The address may not be theirs, and the confirmation email told them to ignore it if they didn't ask.
+- Don't auto-enroll anyone in ongoing alerts; they get updates only if they click.
+- While a city is at level 1, send nothing to requesters (the user's "minimize messages until stable").
+- As of 2026-12-01 there are 0 confirmed requests. The single Lake Oswego request is `PENDING`, so the rule would send nothing yet.
+
+**Acceptance criteria:**
+- [ ] Badge plus explanation on the city and meeting pages; tag on city cards; works at 390px; light and dark.
+- [ ] The pioneer notice shows only for level-1 cities, can be dismissed, stays dismissed per city in the same browser, and still works when storage is blocked.
+- [ ] The methodology section lists all 4 levels, with "No city is at this level yet" where true.
+- [ ] `npm run test:gates` passes; ships in the Thursday batch (`batch-ready`).
+- [ ] Later: the requester "now covered" email, built when the first city graduates to level 2 and a confirmed request exists.
 
 ### FIX-RETIRED-MEETING-REDIRECTS-001 — Merged Montebello meetings redirect to the meeting that replaced them
 
