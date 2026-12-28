@@ -40,7 +40,7 @@ export const CORRECTIONS: Correction[] = [
     changed:
       "We checked the voices again, corrected or added the names we could confirm, and removed names we couldn't. We rewrote the summaries and two topic entries and checked them against the transcript and the city's minutes.",
     stillOpen:
-      "About 50 lines keep a name we couldn't fully confirm, and some remarks still have no name.",
+      "About 50 lines keep a name we couldn't fully confirm, a few others may still be wrong, and some remarks have no name.",
   },
   {
     date: "2026-12-28",
