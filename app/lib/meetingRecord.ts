@@ -15,6 +15,7 @@
  * meeting page (see meetingContentPaths), and the publisher re-warms them
  * inside the Neon sync window.
  */
+import { sectionTimesSlipped } from "@/app/lib/sectionTiming";
 import prisma from "@/app/lib/prisma";
 import { isKnownMeeting } from "@/app/lib/cityData";
 import { buildTitleByUuid, speakerLabel, type RosterMemberRow } from "@/app/lib/roster";
@@ -174,9 +175,29 @@ export async function getMeetingTabs(slug: string) {
     },
   });
   if (!meeting) return null;
+  // Matched to the wrong parts of the recording: keep the agenda's own item
+  // titles, drop everything that was written from the matched passage.
+  const agendaTimesUnreliable = sectionTimesSlipped(meeting.segments);
+  const segments = agendaTimesUnreliable
+    ? meeting.segments.map((s) => ({
+        ...s,
+        startTime: 0,
+        endTime: 0,
+        durationSeconds: null,
+        skip: false,
+        skipReason: null,
+        discussionSummary: null,
+        officialAction: null,
+        tags: [],
+        speakerPositions: [],
+        keyQuotes: [],
+        publicComments: [],
+      }))
+    : meeting.segments;
   return {
     minutesText: meeting.minutesText,
-    segments: meeting.segments,
+    segments,
+    agendaTimesUnreliable,
     speakerSummaries: meeting.speakerSummaries,
     titleByUuid:
       meeting.speakerSummaries.length > 0 ? await titleByUuidFor(meeting.cityId, meeting.date) : {},

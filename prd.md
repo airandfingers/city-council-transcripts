@@ -125,6 +125,19 @@ Owner request (2026-11-13): "maybe the TLDR toggles to Summary with a clever, lo
 - [x] Checked locally (Docker DB, bundled Chromium) collapsed and expanded
 
 **Files:** `app/components/TldrToggle.tsx` (new), `app/transcripts/[...slug]/page.tsx`.
+### FIX-AGENDA-SECTION-SLIP-001 — No summaries from the wrong part of the recording
+
+**Status:** 🔄 In Progress (2026-12-27)
+
+**As a** reader
+**I want** an agenda item's summary to be about that item
+**So that** I'm not told the roll call was a 48-minute housing debate
+
+- [x] `app/lib/sectionTiming.ts`: a routine item (call to order, flag salute, roll call, adjournment) longer than 10 minutes means the meeting's agenda was matched to the wrong parts of the recording
+- [x] Those meetings' Agenda tab shows the item titles and a one-line note; times, summaries, actions, quotes and positions are left out of the response, not just hidden. No database change
+- [x] Matches Monterey Park 2026-02-04, 02-18, 03-04, 04-01 and 04-15
+- [ ] 2026-03-18 has the same problem without a long routine item, so the rule misses it; it needs its sections rebuilt or removed in the transcriber
+
 ### SITE-PIPELINE-MATURITY-001 — Each city shows how far along its pipeline is
 
 **Status:** 🔄 In Progress (2026-12-01)
