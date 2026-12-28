@@ -33,14 +33,26 @@ export const CORRECTIONS: Correction[] = [
   {
     date: "2026-12-28",
     city: "Monterey Park",
+    title: "City Council, January 21, 2026: wrong or missing speaker names",
+    slugs: ["2026-01-21/City Council Meeting_ Jan 21_ 2026"],
+    wrong:
+      "Some remarks appeared under the wrong person's name, and many remarks by council members and staff had no name. Summaries gave a wrong year, wrong titles for city staff, and wrong details about some votes.",
+    changed:
+      "We checked the voices again, corrected or added the names we could confirm, and removed names we couldn't. We rewrote the summaries and two topic entries and checked them against the transcript and the city's minutes.",
+    stillOpen:
+      "About 50 lines keep a name we couldn't fully confirm, and some remarks still have no name.",
+  },
+  {
+    date: "2026-12-28",
+    city: "Monterey Park",
     title: "City Council, August 19, 2026: words credited to the wrong people",
     slugs: ["2026-08-19/city-council-regular-meeting"],
     wrong:
-      "Our software mixed up several voices, so some remarks by other people appeared under council members' names. Summaries built on those lines repeated some of the mistakes, and three topic pages misdescribed how an item was decided.",
+      "Our software mixed up several voices, so some remarks by other people appeared under council members' names. Summaries built on those lines repeated some of the mistakes, and five topic pages misdescribed how items were decided.",
     changed:
       "We checked the voices again, corrected the names we could confirm, and removed names we couldn't. We rewrote the affected summaries and topic entries and checked them against the transcript and the city's minutes.",
     stillOpen:
-      "This meeting's entries on the Spending and Consent Calendar topic pages still misdescribe the decision on the First Transit contract (item 10B). For that item, rely on the city's minutes.",
+      "This meeting's entry on the Transportation & Transit topic page still misdescribes the decision on the First Transit contract (item 10B). Its entries on the Public Works Events and Sustainability pages also contain mistakes about what was voted on. For those items, rely on the city's minutes.",
   },
 ];
 
@@ -97,7 +109,6 @@ export const SUSPECTED_SPEAKER_NAMES: { city: string; slugs: string[] }[] = [
       "2025-09-16/city-council-meeting-sep-16-2025",
       "2025-10-15/City Council Meeting_ Oct 15_ 2025",
       "2025-11-05/City Council Meeting_ Nov 5_ 2025",
-      "2026-01-21/City Council Meeting_ Jan 21_ 2026",
       "2026-02-04/City Council Meeting_ Feb 4_ 2026",
       "2026-02-18/City Council Meeting_ Feb 18_ 2026",
       "2026-03-04/City Council Meeting_ Mar 4_ 2026",
