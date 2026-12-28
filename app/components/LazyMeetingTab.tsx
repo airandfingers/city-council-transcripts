@@ -82,7 +82,13 @@ export default function LazyMeetingTab({
   }
 
   if (kind === "agenda") {
-    return <SegmentsPanel segments={tabs.segments} offsetModel={offsetModel} />;
+    return (
+      <SegmentsPanel
+        segments={tabs.segments}
+        offsetModel={offsetModel}
+        titlesOnly={tabs.agendaTimesUnreliable}
+      />
+    );
   }
   if (kind === "speakers") {
     return <SpeakerSummariesPanel speakers={tabs.speakerSummaries} titleByUuid={tabs.titleByUuid} />;

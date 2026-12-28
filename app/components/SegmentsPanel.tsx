@@ -26,9 +26,12 @@ const MISC_PATTERN = /off[\s-]?agenda|miscellaneous\s+discussion/i;
 export default function SegmentsPanel({
   segments,
   offsetModel = null,
+  titlesOnly = false,
 }: {
   segments: Segment[];
   offsetModel?: OffsetModel | null;
+  /** The items were matched to the wrong parts of the recording (app/lib/sectionTiming.ts). */
+  titlesOnly?: boolean;
 }) {
   const [expandedId, setExpandedId] = useState<number | null>(null);
 
@@ -41,6 +44,28 @@ export default function SegmentsPanel({
       <p className="text-gray-500 dark:text-gray-400">
         No agenda segments available for this meeting yet.
       </p>
+    );
+  }
+
+  if (titlesOnly) {
+    return (
+      <div className="space-y-3">
+        <p className="text-sm text-gray-600 dark:text-gray-400">
+          The agenda as published. We couldn&rsquo;t reliably match these items to the recording,
+          so their times and summaries aren&rsquo;t shown.
+        </p>
+        <ul className="space-y-1">
+          {visible.map((seg) => (
+            <li
+              key={seg.id}
+              className="flex items-baseline gap-2 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg"
+            >
+              <span className="text-xs font-mono text-gray-600 dark:text-gray-400 shrink-0">{seg.itemNumber}</span>
+              <span className="font-medium">{seg.title}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     );
   }
 

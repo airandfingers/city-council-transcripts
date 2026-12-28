@@ -99,6 +99,11 @@
       "deprecated": true
     },
     {
+      "id": "section-timing-check",
+      "description": "Agenda sections matched to the wrong parts of a recording (a 48-minute roll call) are detected",
+      "command": "node scripts/validate/section-timing-check.mjs"
+    },
+    {
       "id": "routes-not-found-check",
       "description": "Unknown routes return 404",
       "command": "node scripts/validate/routes-not-found-check.mjs"
