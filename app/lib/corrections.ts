@@ -48,11 +48,11 @@ export const CORRECTIONS: Correction[] = [
     title: "City Council, August 19, 2026: words credited to the wrong people",
     slugs: ["2026-08-19/city-council-regular-meeting"],
     wrong:
-      "Our software mixed up several voices, so some remarks by other people appeared under council members' names. Summaries built on those lines repeated some of the mistakes, and five topic pages misdescribed how items were decided.",
+      "Our software mixed up several voices, so some remarks by other people appeared under council members' names. Summaries built on those lines repeated some of the mistakes, and eight topic pages misdescribed how items were decided.",
     changed:
       "We checked the voices again, corrected the names we could confirm, and removed names we couldn't. We rewrote the affected summaries and topic entries and checked them against the transcript and the city's minutes.",
     stillOpen:
-      "This meeting's entry on the Transportation & Transit topic page still misdescribes the decision on the First Transit contract (item 10B). Its entries on the Public Works Events and Sustainability pages also contain mistakes about what was voted on. For those items, rely on the city's minutes.",
+      "Many remarks have no name because we couldn't confirm who was speaking, and some names may still be wrong. This meeting's entry on the Public Safety topic page also misdescribes the license plate camera discussion: the council made no decision on it.",
   },
 ];
 
