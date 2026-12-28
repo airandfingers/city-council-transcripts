@@ -61,7 +61,7 @@
 
 Owner request (2026-12-28): keep a changelog of public revisions and warn on meetings we suspect contain errors; "Goal to be conscientious and transparent."
 
-- [x] `app/lib/corrections.ts` holds the log and the 103 suspected meetings (52 Monterey Park, 45 Seattle, 6 Fort Collins). Static: no DB read, migration or contract change
+- [x] `app/lib/corrections.ts` holds the log and the 102 suspected meetings (51 Monterey Park, 45 Seattle, 6 Fort Collins). Static: no DB read, migration or contract change
 - [x] `/corrections` explains the speaker-name problem, lists the meetings and logs corrections; linked from the footer, methodology page and sitemap
 - [x] Meeting page: a warning near the top of suspected meetings, a "Corrected" note on corrected ones. The plain transcript page and topic entries carry the warning too
 - [x] Gate `corrections-check`: valid dates and slugs, and no meeting is both suspected and corrected

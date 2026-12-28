@@ -40,7 +40,7 @@ export const CORRECTIONS: Correction[] = [
     changed:
       "We checked the voices again, corrected the names we could confirm, and removed names we couldn't. We rewrote the affected summaries and topic entries and checked them against the transcript and the city's minutes.",
     stillOpen:
-      "This meeting's entries on the Spending and Consent Calendar topic pages still misdescribe a contract decision. For that item, rely on the city's minutes.",
+      "This meeting's entries on the Spending and Consent Calendar topic pages still misdescribe the decision on the First Transit contract (item 10B). For that item, rely on the city's minutes.",
   },
 ];
 
@@ -107,7 +107,6 @@ export const SUSPECTED_SPEAKER_NAMES: { city: string; slugs: string[] }[] = [
       "2026-06-09/monterey-park-state-of-the-city-june-9-2026-5-p-m",
       "2026-06-30/city-council-meeting-jun-30-2026",
       "2026-07-01/mpk-city-council-meeting-july-1-2026-6-30-p-m",
-      "2026-09-02/city-council-regular-meeting",
     ],
   },
   {
