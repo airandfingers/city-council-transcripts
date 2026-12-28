@@ -104,6 +104,11 @@
       "command": "node scripts/validate/section-timing-check.mjs"
     },
     {
+      "id": "corrections-check",
+      "description": "Corrections log and suspected-meeting list are well formed, and no meeting is in both",
+      "command": "node scripts/validate/corrections-check.mjs"
+    },
+    {
       "id": "routes-not-found-check",
       "description": "Unknown routes return 404",
       "command": "node scripts/validate/routes-not-found-check.mjs"

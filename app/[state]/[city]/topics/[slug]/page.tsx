@@ -8,6 +8,7 @@ import AIDisclaimer from "@/app/components/AIDisclaimer";
 import CopyTimecode from "@/app/components/CopyTimecode";
 import { canAutoSeek, buildTranscriptTimestampUrl, formatSeconds } from "@/app/lib/videoSeek";
 import { formatMeetingDate } from "@/app/lib/formatDate";
+import { hasSuspectedSpeakerNames } from "@/app/lib/corrections";
 import { transcriptPath } from "@/app/lib/transcriptPath";
 import { getTopicVideos } from "@/app/lib/topicVideos";
 
@@ -198,6 +199,14 @@ export default async function TopicDetailPage({ params }: Props) {
                     />
                   )}
                 </div>
+
+                {hasSuspectedSpeakerNames(m.slug) && (
+                  <p className="text-xs text-amber-700 dark:text-amber-400 mb-1">
+                    <Link prefetch={false} href="/corrections#speaker-names" className="hover:underline">
+                      ⚠️ Speaker names from this meeting may be wrong
+                    </Link>
+                  </p>
+                )}
 
                 {m.summary && (
                   <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">

@@ -11,6 +11,7 @@
  * Markup is kept minimal on purpose: every byte is metered as ISR reads.
  */
 import { formatTimestamp, type TranscriptTurn } from "@/app/lib/transcript";
+import { hasSuspectedSpeakerNames } from "@/app/lib/corrections";
 import { FALLBACK_SITE_URL } from "@/app/lib/siteUrl";
 import { transcriptPath, transcriptTextPath } from "@/app/lib/transcriptPath";
 
@@ -51,6 +52,9 @@ export function renderTranscriptTextPage(record: {
   const heading = `${record.title} (${record.dateLabel})`;
   const title = `Transcript: ${heading} — ${record.cityName}`;
   const description = `Full transcript of the ${record.cityName} ${record.title} on ${record.dateLabel}.`;
+  const accuracyNote = hasSuspectedSpeakerNames(record.slug)
+    ? `\n<p><strong>Some speaker names may be wrong.</strong> An older version of our software could put one person's words under another person's name, and we haven't corrected this meeting yet. <a href="/corrections#speaker-names">What happened</a></p>`
+    : "";
   const body =
     record.turns.length > 0
       ? renderTurnsHtml(record.turns)
@@ -67,7 +71,7 @@ export function renderTranscriptTextPage(record: {
 </head><body>
 <p><a href="${meetingUrl}">← Summary, video and documents for this meeting</a></p>
 <h1>${escapeHtml(heading)}</h1>
-<p>${escapeHtml(record.cityName)} · Transcript generated automatically from the meeting recording; it may contain errors.</p>
+<p>${escapeHtml(record.cityName)} · Transcript generated automatically from the meeting recording; it may contain errors.</p>${accuracyNote}
 <main>
 ${body}
 </main>
