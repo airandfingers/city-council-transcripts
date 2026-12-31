@@ -66,6 +66,9 @@ export default function AIDisclaimer({
             <Link prefetch={false} href="/methodology" className="underline hover:text-gray-700 dark:hover:text-gray-300">
               How we make this.
             </Link>{" "}
+            <Link prefetch={false} href="/corrections" className="underline hover:text-gray-700 dark:hover:text-gray-300">
+              Corrections.
+            </Link>{" "}
             <Link prefetch={false} href="/glossary" className="underline hover:text-gray-700 dark:hover:text-gray-300">
               Confused by a term? See the glossary.
             </Link>{" "}

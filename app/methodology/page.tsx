@@ -166,7 +166,12 @@ export default function MethodologyPage() {
           </a>
           . Include the page link, and a timestamp if it&apos;s in a meeting. If you saw it in one
           of our videos, a comment on the video reaches us too. Corrections fix the transcript or
-          summary at its source, and the change is noted where it matters.
+          summary at its source, and we list significant ones, along with meetings that may still
+          have mistakes, on the{" "}
+          <Link prefetch={false} href="/corrections" className="text-blue-600 dark:text-blue-400 hover:underline">
+            corrections page
+          </Link>
+          .
         </p>
       </Section>
 

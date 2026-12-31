@@ -2,6 +2,7 @@
 
 ## Implementation Status Summary
 
+- 🔄 FEAT-CORRECTIONS-LOG-001 — Public `/corrections` page, plus a warning on meetings whose speaker names may be wrong. Draft PR, waiting on the owner's decision
 - ✅ FEAT-MEETING-OUTLINE-001 — Meeting page: the Timeline tab is a nested agenda outline, each timeline moment under its agenda item, with a ＋ line for moments the agenda doesn't cover. PR open, `batch-ready`
 - ✅ FEAT-TLDR-SUMMARY-TOGGLE-001 — Meeting page: the TL;DR expands in place to the full Summary with a small icon; the full-width Summary section is gone when there's prose to show. PR open, `batch-ready`
 - 🔄 FEAT-GLOBAL-TOPIC-GROUPING-001 — `/topics` groups areas by the transcriber's global topic tag (`InterestArea.globalTopicId`); prod migration applied 2026-10-28; ships in the 2026-10-29 batch
@@ -49,6 +50,22 @@
 - ✅ FEAT-MEETING-TIER-DEDUP-001 — TL;DR / Summary / Timeline repeat the same content — taken up 2026-11-13 by FEAT-TLDR-SUMMARY-TOGGLE-001 + FEAT-MEETING-OUTLINE-001
 
 ## Active Stories
+
+### FEAT-CORRECTIONS-LOG-001 — Public corrections log and warnings on suspected meetings
+
+**Status:** ✅ Done (2026-12-28) — PR #129, for the 2026-12-31 batch; the owner approved the page, warnings and wording
+
+**As a** reader of a meeting page
+**I want** to know when a meeting was corrected, or may still have mistakes
+**So that** I can judge how far to trust it
+
+Owner request (2026-12-28): keep a changelog of public revisions and warn on meetings we suspect contain errors; "Goal to be conscientious and transparent."
+
+- [x] `app/lib/corrections.ts` holds the log and the 101 suspected meetings (50 Monterey Park, 45 Seattle, 6 Fort Collins). Static: no DB read, migration or contract change
+- [x] `/corrections` explains the speaker-name problem, lists the meetings and logs corrections; linked from the footer, methodology page and sitemap
+- [x] Meeting page: a warning near the top of suspected meetings, a "Corrected" note on corrected ones. The plain transcript page and topic entries carry the warning too
+- [x] Gate `corrections-check`: valid dates and slugs, and no meeting is both suspected and corrected
+- [ ] Owner decides whether the Developing maturity level still fits these three cities: its criteria say no known city-specific problem is left unfixed
 
 ### FEAT-MEETING-OUTLINE-001 — The Timeline tab is a nested agenda outline
 

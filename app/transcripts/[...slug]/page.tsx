@@ -35,6 +35,7 @@ import { formatMeetingDate, titleIncludesDate, titleWithDate } from "@/app/lib/f
 import { scheduledBadgeNow } from "@/app/lib/upcoming";
 import ByMeetingDay from "@/app/components/ByMeetingDay";
 import MaturityBadge from "@/app/components/MaturityBadge";
+import MeetingAccuracyNotice from "@/app/components/MeetingAccuracyNotice";
 import PioneerNotice from "@/app/components/PioneerNotice";
 import { cityMaturity } from "@/app/lib/pipelineMaturity";
 
@@ -564,6 +565,12 @@ export default async function TranscriptPage({ params }: Props) {
           })()}
         />
       )}
+
+      <MeetingAccuracyNotice
+        slug={meeting.slug}
+        contactEmail={CONTACT_EMAIL}
+        className="-mt-4 mb-8"
+      />
 
       {/* FEAT-MOMENT-CARD-001: opened at ?t= (from a video), say what that
           moment was about before anything else. useSearchParams() needs a

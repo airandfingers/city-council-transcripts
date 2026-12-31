@@ -30,7 +30,7 @@ export const MATURITY_LEVELS: Record<MaturityLevel, MaturityLevelInfo> = {
     level: 2,
     name: "Developing",
     short:
-      "Running for a few months. We've fixed the problems found so far, but we're still finding new ones, including in summaries. Check anything important against the recording.",
+      "Running for a few months. We fix problems as we find them, and we're still finding new ones, including in speaker names and summaries. Check anything important against the recording.",
     criteria:
       "At least 3 months of coverage, at least 20 meetings published, and no known problem specific to this city left unfixed.",
   },
