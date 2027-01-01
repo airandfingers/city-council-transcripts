@@ -51,6 +51,18 @@
 
 ## Active Stories
 
+### FIX-EMAIL-ADDRESSES-IN-LOGS-001 — Keep subscribers' email addresses out of logs
+
+**Status:** In review (2027-01-01)
+
+**As a** subscriber
+**I want** my address used only to email me
+**So that** it doesn't sit in server or public CI logs
+
+- [x] Send and failure logs name the alert or the Resend id, never the address
+- [x] The admin digest result has no addresses: `publish-scheduled.yml` prints it in this public repo's Actions logs
+- [x] The correction email link on `/corrections` is underlined, so it doesn't rely on color alone
+
 ### CHORE-PUBLIC-SURFACE-GATE-001 — Operator tools live in the dashboard, and a check keeps it that way
 
 **Status:** ✅ Done (2026-12-31)

@@ -165,7 +165,8 @@ export type AdminDigestResult = {
   alertsBundled: number;
   staleAgendasFlagged: number;
   subscriberSummaryIncluded: boolean;
-  failed: { email: string; error: string }[];
+  /** No addresses: the cron workflow prints this result in public Actions logs. */
+  failed: { error: string }[];
 };
 
 /**
@@ -464,8 +465,8 @@ export async function sendDueAdminDigest(now: Date = new Date()): Promise<AdminD
       });
       adminsEmailed += 1;
     } catch (err) {
-      console.error(`Failed to send admin digest to ${admin.email}`, err);
-      failed.push({ email: admin.email, error: err instanceof Error ? err.message : String(err) });
+      console.error("Failed to send an admin digest", err);
+      failed.push({ error: err instanceof Error ? err.message : String(err) });
     }
   }
 

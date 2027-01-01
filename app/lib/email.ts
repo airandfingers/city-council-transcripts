@@ -59,7 +59,7 @@ export async function sendAdminCityRequestEmail(params: {
   await Promise.all(
     adminEmails.map(async (to) => {
       const { error } = await getResend().emails.send({ from, to, subject, text });
-      if (error) console.error("Failed to send admin city request email to", to, error);
+      if (error) console.error("Failed to send admin city request email", error);
     }),
   );
 }
@@ -86,7 +86,7 @@ export async function sendTranscriptReviewRequestEmail(params: {
   await Promise.all(
     adminEmails.map(async (to) => {
       const { error } = await getResend().emails.send({ from, to, subject, text });
-      if (error) console.error("Failed to send review request email to", to, error);
+      if (error) console.error("Failed to send review request email", error);
     }),
   );
 }
@@ -115,7 +115,7 @@ export async function sendAdminAlertEmail(params: {
   await Promise.all(
     adminEmails.map(async (to) => {
       const { error } = await getResend().emails.send({ from, to, subject: fullSubject, text });
-      if (error) console.error("Failed to send admin alert email to", to, error);
+      if (error) console.error("Failed to send admin alert email", error);
     }),
   );
 }
@@ -185,7 +185,7 @@ export async function sendMeetingPublishedEmail({
     }),
   });
   if (error) throw new Error(`Resend error: ${error.message} (${error.name})`);
-  console.log(`[email] sent to ${to}, Resend id=${data?.id}`);
+  console.log(`[email] sent, Resend id=${data?.id}`);
 }
 
 export type UpcomingMeetingEmailParams = {
@@ -237,7 +237,7 @@ export async function sendUpcomingMeetingEmail({
     }),
   });
   if (error) throw new Error(`Resend error: ${error.message} (${error.name})`);
-  console.log(`[email] upcoming sent to ${to}, Resend id=${data?.id}`);
+  console.log(`[email] upcoming sent, Resend id=${data?.id}`);
 }
 
 export type InterestAreaEmailParams = {
@@ -276,7 +276,7 @@ export async function sendInterestAreaEmail({
     }),
   });
   if (error) throw new Error(`Resend error: ${error.message} (${error.name})`);
-  console.log(`[email] interest-area sent to ${to}, Resend id=${data?.id}`);
+  console.log(`[email] interest-area sent, Resend id=${data?.id}`);
 }
 
 export type ManageLinkEmailParams = {
@@ -322,5 +322,5 @@ export async function sendDigestEmail({
     react: DigestEmail({ frequencyLabel, groups, manageUrl }),
   });
   if (error) throw new Error(`Resend error: ${error.message} (${error.name})`);
-  console.log(`[email] digest (${frequencyLabel}) sent to ${to}, Resend id=${data?.id}`);
+  console.log(`[email] digest (${frequencyLabel}) sent, Resend id=${data?.id}`);
 }
