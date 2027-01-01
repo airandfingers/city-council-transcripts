@@ -37,7 +37,7 @@ export default function CorrectionsPage() {
         When we find a significant mistake in a published meeting, we list it here with what we
         changed. We also list meetings we think may still have mistakes. This log began on{" "}
         {day(CORRECTIONS_LOG_START)}, so earlier fixes aren&apos;t included. To report a mistake, email{" "}
-        <a href={`mailto:${CONTACT_EMAIL}?subject=Correction`} className={linkClass}>
+        <a href={`mailto:${CONTACT_EMAIL}?subject=Correction`} className={`${linkClass} underline`}>
           {CONTACT_EMAIL}
         </a>
         .

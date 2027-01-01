@@ -551,7 +551,7 @@ async function sendAlertEmails(
           });
           sent += 1;
         } catch (err) {
-          console.error(`Failed to send alert email to ${recipient.email}`, err);
+          console.error(`Failed to send an email for alert ${alert.id}`, err);
           failed.push(recipient.email);
         }
       }
@@ -585,7 +585,7 @@ async function sendAlertEmails(
           });
           sent += 1;
         } catch (err) {
-          console.error(`Failed to send upcoming alert email to ${recipient.email}`, err);
+          console.error(`Failed to send an upcoming-meeting email for alert ${alert.id}`, err);
           failed.push(recipient.email);
         }
       }
@@ -630,7 +630,7 @@ async function sendAlertEmails(
           sent += 1;
         } catch (err) {
           console.error(
-            `Failed to send interest-area alert email to ${recipient.email}`,
+            `Failed to send an interest-area email for alert ${alert.id}`,
             err,
           );
           failed.push(recipient.email);
