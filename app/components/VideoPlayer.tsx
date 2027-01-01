@@ -81,7 +81,7 @@ function Mp4Player({ videoUrl }: { videoUrl: string }) {
         href={videoUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-blue-500 hover:underline"
+        className="text-blue-600 hover:underline"
       >
         Watch video →
       </a>

@@ -97,7 +97,7 @@ export default function SegmentsPanel({
                 {seg.itemNumber}
               </span>
               <span className="font-medium flex-1">{seg.title}</span>
-              <TimestampLink seconds={seg.startTime} offsetModel={offsetModel} className="text-xs text-blue-500 dark:text-blue-400 hover:underline shrink-0" />
+              <TimestampLink seconds={seg.startTime} offsetModel={offsetModel} className="text-xs text-blue-600 dark:text-blue-400 hover:underline shrink-0" />
               <span
                 className={`text-xs transition-transform ${open ? "rotate-90" : ""}`}
               >

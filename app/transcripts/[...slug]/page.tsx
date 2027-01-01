@@ -414,14 +414,14 @@ export default async function TranscriptPage({ params }: Props) {
                       openDetailsId="full-transcript"
                       scrollTargetId="full-transcript"
                       offsetModel={offsetModel}
-                      className="shrink-0 text-xs text-blue-500 dark:text-blue-400 hover:underline mt-1"
+                      className="shrink-0 text-xs text-blue-600 dark:text-blue-400 hover:underline mt-1"
                     />
                   ) : block.position ? (
                     <a
                       href={block.position}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="shrink-0 text-xs text-blue-500 dark:text-blue-400 hover:underline mt-1"
+                      className="shrink-0 text-xs text-blue-600 dark:text-blue-400 hover:underline mt-1"
                       title={block.notes ?? undefined}
                     >
                       [source]
@@ -615,7 +615,7 @@ export default async function TranscriptPage({ params }: Props) {
                     openDetailsId="full-transcript"
                     scrollTargetId="full-transcript"
                     offsetModel={offsetModel}
-                    className="text-xs text-blue-500 dark:text-blue-400 hover:underline"
+                    className="text-xs text-blue-600 dark:text-blue-400 hover:underline"
                   />
                 )}
               </div>
@@ -700,7 +700,7 @@ export default async function TranscriptPage({ params }: Props) {
                   )}
                   <a
                     href="#reference"
-                    className="inline-block mt-2 text-xs text-blue-500 dark:text-blue-400 hover:underline"
+                    className="inline-block mt-2 text-xs text-blue-600 dark:text-blue-400 hover:underline"
                   >
                     View documents &amp; minutes ↓
                   </a>

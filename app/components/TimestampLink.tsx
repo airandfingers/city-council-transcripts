@@ -57,7 +57,7 @@ export default function TimestampLink({
       href={href}
       className={
         className ??
-        "text-xs text-blue-500 dark:text-blue-400 hover:underline"
+        "text-xs text-blue-600 dark:text-blue-400 hover:underline"
       }
       title={inGap ? "Approximate — outside calibrated range" : undefined}
       onClick={(e) => {
