@@ -15,7 +15,7 @@ import { createMeetingUpdateAlert } from "@/app/lib/alerts";
  * for the subscriber hold window anyway, so there's no urgency to notify
  * admins immediately. The admin's manual "send to subscribers" trigger
  * (stage 2) happens later via publishAlertToSubscribers(), e.g. from the
- * /admin/alerts page.
+ * operator dashboard.
  */
 export async function POST(req: Request) {
   if (!isAuthorized(req)) {

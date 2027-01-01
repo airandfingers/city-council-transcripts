@@ -7,6 +7,11 @@
       "command": "node scripts/validate/lint-check.mjs"
     },
     {
+      "id": "public-surface-check",
+      "description": "Every Server Action and API route checks a key or token, or is listed as public on purpose; no admin pages on the public site",
+      "command": "node scripts/validate/public-surface-check.mjs"
+    },
+    {
       "id": "build-check",
       "description": "Next.js production build succeeds",
       "command": "node scripts/validate/build-check.mjs"

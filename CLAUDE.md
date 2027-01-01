@@ -122,6 +122,8 @@ import Component from "@/app/components/Component"
 
 ## Security
 
+- **Every Server Action is a public endpoint**, whichever page uses it. A new action or API route must check a key or token in its first statement, or be listed with a reason in `scripts/validate/public-surface-check.mjs` (runs as a gate and before every build). The site has no sign-in, so operator tools go in the transcriber's dashboard and call the keyed `/api/admin/*` routes.
+
 Before committing each iteration, check and improve security:
 - Never commit secrets, API keys, or credentials — use environment variables
 - Validate and sanitize all user inputs at API route boundaries before processing

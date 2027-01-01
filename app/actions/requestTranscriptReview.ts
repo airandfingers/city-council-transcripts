@@ -1,6 +1,8 @@
 "use server";
 
+import { headers } from "next/headers";
 import prisma from "@/app/lib/prisma";
+import { checkRateLimit } from "@/app/lib/rate-limit";
 import { sendTranscriptReviewRequestEmail, buildMeetingUrl } from "@/app/lib/email";
 
 /**
@@ -15,6 +17,10 @@ export async function requestTranscriptReview(
   meetingId: number,
   note?: string,
 ): Promise<{ sent: boolean }> {
+  const h = await headers();
+  const ip = h.get("x-forwarded-for")?.split(",")[0]!.trim() ?? h.get("x-real-ip") ?? "unknown";
+  if (!checkRateLimit(`review-request:${ip}`)) return { sent: false };
+
   const meeting = await prisma.meeting.findUnique({
     where: { id: meetingId },
     select: { title: true, slug: true },
@@ -29,7 +35,7 @@ export async function requestTranscriptReview(
   await sendTranscriptReviewRequestEmail({
     meetingTitle: meeting.title,
     meetingUrl: buildMeetingUrl(meeting.slug),
-    requesterNote: note?.trim() || undefined,
+    requesterNote: note?.trim().slice(0, 1000) || undefined,
     adminEmails: adminSubscribers.map((s) => s.email),
   });
 

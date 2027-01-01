@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/validate/public-surface-check.mjs",
     "build": "next build",
     "start": "next start",
     "warm": "node scripts/warm-cache.mjs",

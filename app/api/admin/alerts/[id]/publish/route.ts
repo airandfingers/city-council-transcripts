@@ -14,8 +14,8 @@ const PublishAlertBody = z.object({
  * Body: { "triggered_by"?: "<email>" }
  *
  * Publishes a DRAFTED or SENT_TO_ADMINS alert to its end-user subscribers.
- * This is the manual "send to subscribers" trigger, callable from the Flask
- * operator dashboard in addition to the existing PublishAlertButton UI.
+ * This is the manual "send to subscribers" trigger, called by the Flask
+ * operator dashboard.
  */
 export async function POST(
   req: Request,
