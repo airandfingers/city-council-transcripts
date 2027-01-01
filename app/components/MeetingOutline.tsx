@@ -106,7 +106,7 @@ function ItemRow({ item, offsetModel }: { item: OutlineItem; offsetModel: Offset
             seconds={item.startSeconds}
             label={item.timecodeLabel ?? undefined}
             offsetModel={offsetModel}
-            className="shrink-0 text-xs text-blue-500 dark:text-blue-400 hover:underline"
+            className="shrink-0 text-xs text-blue-600 dark:text-blue-400 hover:underline"
           />
         )}
       </div>

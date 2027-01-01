@@ -51,6 +51,17 @@
 
 ## Active Stories
 
+### FIX-AUDIT-LOW-FINDINGS-001 — Unsubscribe header and readable timestamps
+
+**Status:** In review (2027-01-01)
+
+**As a** reader or subscriber
+**I want** an unsubscribe button in my mail app and timestamps I can read
+**So that** leaving is easy and small text doesn't strain
+
+- [x] Alert and digest emails carry a `List-Unsubscribe` header that opens the manage page
+- [x] Small blue links use blue-600 in light mode, which passes WCAG AA on white (blue-500 didn't)
+
 ### FIX-EMAIL-ADDRESSES-IN-LOGS-001 — Keep subscribers' email addresses out of logs
 
 **Status:** In review (2027-01-01)

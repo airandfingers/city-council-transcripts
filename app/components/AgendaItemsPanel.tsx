@@ -54,7 +54,7 @@ export default function AgendaItemsPanel({ items }: { items: AgendaItem[] }) {
                       href={doc.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs text-blue-500 dark:text-blue-400 hover:underline"
+                      className="text-xs text-blue-600 dark:text-blue-400 hover:underline"
                     >
                       {doc.title ?? doc.url}
                     </a>

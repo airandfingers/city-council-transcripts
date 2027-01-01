@@ -70,7 +70,7 @@ export default function AnnotatedText({
                 offsetModel={offsetModel}
                 scrollTargetId={scrollTargetId}
                 openDetailsId={openDetailsId}
-                className="text-xs text-blue-500 dark:text-blue-400 hover:underline"
+                className="text-xs text-blue-600 dark:text-blue-400 hover:underline"
               />
             ) : ref.label ? (
               // Timecode was cited but couldn't be snapped to a transcript

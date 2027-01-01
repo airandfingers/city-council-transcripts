@@ -32,6 +32,11 @@ export function buildManageUrl(unsubscribeToken: string): string {
   return `${getSiteUrl()}/subscriptions?token=${encodeURIComponent(unsubscribeToken)}`;
 }
 
+/** Lets mail apps show their own Unsubscribe button. It opens the manage page. */
+function unsubscribeHeaders(manageUrl?: string): { headers?: Record<string, string> } {
+  return manageUrl ? { headers: { "List-Unsubscribe": `<${manageUrl}>` } } : {};
+}
+
 export function buildMeetingUrl(slug: string): string {
   const path = slug
     .split("/")
@@ -174,6 +179,7 @@ export async function sendMeetingPublishedEmail({
     from: getFromAddress(),
     to,
     subject,
+    ...unsubscribeHeaders(manageUrl),
     react: MeetingPublished({
       meetingTitle,
       cityName,
@@ -224,6 +230,7 @@ export async function sendUpcomingMeetingEmail({
     from: getFromAddress(),
     to,
     subject,
+    ...unsubscribeHeaders(manageUrl),
     react: UpcomingMeeting({
       meetingTitle,
       cityName,
@@ -266,6 +273,7 @@ export async function sendInterestAreaEmail({
     from: getFromAddress(),
     to,
     subject,
+    ...unsubscribeHeaders(manageUrl),
     react: InterestAreaUpdated({
       areaName,
       cityName,
@@ -319,6 +327,7 @@ export async function sendDigestEmail({
     from: getFromAddress(),
     to,
     subject,
+    ...unsubscribeHeaders(manageUrl),
     react: DigestEmail({ frequencyLabel, groups, manageUrl }),
   });
   if (error) throw new Error(`Resend error: ${error.message} (${error.name})`);

@@ -119,7 +119,7 @@ export default async function CityPage({ params }: Props) {
             <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
               {annotateTextPlain(latestMeeting.logline, latestMeeting.tldrReferences)}
             </p>
-            <span className="inline-block mt-1 text-xs text-blue-500 dark:text-blue-400">
+            <span className="inline-block mt-1 text-xs text-blue-600 dark:text-blue-400">
               Read the full summary →
             </span>
           </Link>
@@ -163,7 +163,7 @@ export default async function CityPage({ params }: Props) {
           <Link
             prefetch={false}
             href={`/${state}/${citySlug}/topics`}
-            className="inline-block mt-3 text-xs text-blue-500 dark:text-blue-400"
+            className="inline-block mt-3 text-xs text-blue-600 dark:text-blue-400"
           >
             See all topics →
           </Link>
