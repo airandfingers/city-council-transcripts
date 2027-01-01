@@ -51,6 +51,18 @@
 
 ## Active Stories
 
+### CHORE-PUBLIC-SURFACE-GATE-001 — Operator tools live in the dashboard, and a check keeps it that way
+
+**Status:** ✅ Done (2026-12-31)
+
+**As the** operator
+**I want** the public site to hold only what visitors need
+**So that** operator tools stay in the operator dashboard
+
+- [x] Alert review and meeting-title editing are off the site. The dashboard already sends alerts through the keyed API; holding one is `POST /api/admin/alerts/[id]/cancel`
+- [x] Gate `public-surface-check`: every Server Action and API route checks a key or token first, or is listed with the reason it's public. It also runs before every `npm run build`, so a deploy can't skip it
+- [x] Review requests are rate limited like the other forms
+
 ### FEAT-CORRECTIONS-LOG-001 — Public corrections log and warnings on suspected meetings
 
 **Status:** ✅ Done (2026-12-28) — PR #129, for the 2026-12-31 batch; the owner approved the page, warnings and wording

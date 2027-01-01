@@ -15,7 +15,6 @@ import DockableVideo from "@/app/components/DockableVideo";
 import MomentCard from "@/app/components/MomentCard";
 import LinkRecovery from "@/app/components/LinkRecovery";
 import TranscriptViewer from "@/app/components/TranscriptViewer";
-import EditableTitle from "@/app/components/EditableTitle";
 import LazyMeetingTab from "@/app/components/LazyMeetingTab";
 import AIDisclaimer from "@/app/components/AIDisclaimer";
 import TimestampLink from "@/app/components/TimestampLink";
@@ -477,7 +476,7 @@ export default async function TranscriptPage({ params }: Props) {
         <span className="text-gray-400 dark:text-gray-500 select-none">/</span>
 
         {/* Meeting title */}
-        <EditableTitle meetingId={meeting.id} initialTitle={meeting.title} />
+        <h1 className="text-3xl font-bold">{meeting.title}</h1>
 
         {/* Some cities' scraped titles don't say what day the meeting is/was
             ("City Council Regular Meeting") — show the authoritative date

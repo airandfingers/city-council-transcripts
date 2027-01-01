@@ -20,7 +20,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? FALLBACK_SITE_URL;
 // confirmed via `npm run build`, which failed outright with a Prisma
 // connection error while trying to prerender this route with the local DB
 // unreachable. That's the exact failure mode `dynamic = "force-dynamic"`
-// was added for originally (commit 9239431 — /admin/alerts broke builds
+// was added for originally (commit 9239431 — an earlier page broke builds
 // the same way). Coupling every deploy to Neon being reachable is worse
 // than the egress this route generates; leaving it dynamic.
 export const dynamic = "force-dynamic";

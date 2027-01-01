@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 // Kept dynamic (not ISR) deliberately: this route has no dynamic segments,
 // so Next would prerender it at *build time* under ISR — coupling every
 // deploy to database availability, the same failure mode that broke
-// /admin/alerts. The query itself is cheap, but "cheap" is not the point on
+// an earlier page. The query itself is cheap, but "cheap" is not the point on
 // Neon's free plan: compute is metered by active time with a fixed 5-minute
 // scale-to-zero, so ANY read on a quiet hour is a >=5 minute wake. This is the
 // site's most-visited route, so getCities() is cached inside the data layer
