@@ -14,7 +14,8 @@
     {
       "id": "build-check",
       "description": "Next.js production build succeeds",
-      "command": "node scripts/validate/build-check.mjs"
+      "command": "node scripts/validate/build-check.mjs",
+      "afterBuild": true
     },
     {
       "id": "no-prefetch-check",
@@ -95,13 +96,15 @@
       "id": "home-layout-content-e2e",
       "description": "Home page shows city cards with correct content and layout",
       "command": "node scripts/validate/home-layout-content-e2e.mjs",
-      "deprecated": true
+      "deprecated": true,
+      "afterBuild": true
     },
     {
       "id": "city-page-content-e2e",
       "description": "City pages render with correct content and meeting cards",
       "command": "node scripts/validate/city-page-content-e2e.mjs",
-      "deprecated": true
+      "deprecated": true,
+      "afterBuild": true
     },
     {
       "id": "section-timing-check",
@@ -116,7 +119,8 @@
     {
       "id": "routes-not-found-check",
       "description": "Unknown routes return 404",
-      "command": "node scripts/validate/routes-not-found-check.mjs"
+      "command": "node scripts/validate/routes-not-found-check.mjs",
+      "afterBuild": true
     }
   ]
 }

@@ -51,6 +51,21 @@
 
 ## Active Stories
 
+### CHORE-SITE-HARDENING-001 — Browser safety headers, patched packages, checks before every build
+
+**Status:** In review (2027-01-02), for the 2027-01-07 batch
+
+**As a** reader
+**I want** the site to load only what it's meant to, from tested code, and to promise only what it has
+**So that** I can trust it
+
+- [x] Every response has a Content-Security-Policy, `nosniff`, `X-Frame-Options` and a referrer policy; `x-powered-by` is gone. YouTube and Granicus players still load
+- [x] Known package advisories go from 19 to 1 (esbuild, low, Windows dev server only)
+- [x] `npm run build` first runs every gate that needs no build or browser (`run-gates.mjs --before-build`), so each preview and production deploy is checked without GitHub Actions
+- [x] The home page no longer promises each council member's vote, which the data doesn't have
+- [ ] After deploy: play one YouTube and one Granicus meeting
+
+
 ### FIX-EMAIL-ADDRESSES-IN-LOGS-001 — Keep subscribers' email addresses out of logs
 
 **Status:** In review (2027-01-01)

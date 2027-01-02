@@ -38,7 +38,7 @@ export default async function Home() {
           </h1>
           <p className="text-gray-600 dark:text-gray-400">
             Plain-language summaries of local government meetings — what was
-            discussed, what was decided, and how each council member voted.
+            discussed, what was decided, and how the votes came out.
             No jargon, no digging through hours of video. Pick a city below to
             get started.
           </p>
@@ -79,9 +79,9 @@ export default async function Home() {
         <p className="text-gray-600 dark:text-gray-400 max-w-2xl">
           Counciloris gives you easy access to local government meeting
           records, with the real data straight from the source — not
-          secondhand coverage. Read a short summary of any meeting, see how
-          council members voted, or dig into the full transcript and video
-          for proof of exactly what was said.
+          secondhand coverage. Read a short summary of any meeting, see what
+          passed and what didn&apos;t, or dig into the full transcript and
+          video for proof of exactly what was said.
         </p>
 
         {/* Counciloris mascot section */}

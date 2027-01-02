@@ -24,7 +24,7 @@ git checkout -b <type>/<short-name>                    # then branch (feat/, fix
 - **Never commit directly to `main`.** This repo uses branches + PRs (unlike `city-council-transcriber`, which is single-developer and commits straight to `main`).
 - **Before pushing**, `git fetch origin` again; if `origin/main` moved, `git rebase origin/main` and re-run the gates.
 - Use `--ff-only` when pulling. If it can't fast-forward, or the working tree is dirty, stop and ask rather than merging or stashing on your own.
-- Run `npm run test:gates` (lint, build, checks) before pushing.
+- Run `npm run test:gates` (lint, build, checks) before pushing. `npm run build` also runs the gates that need no build or browser first, so a failing one stops the Vercel deploy; mark a new gate `"afterBuild": true` in `gates.json` if it needs a build, a browser or a database.
 - **Don't merge PRs one at a time.** Every merge to `main` is a production deploy that re-renders the whole site from Neon (~80–85 MB of the 5 GB/month transfer). When a PR is ready, label it `batch-ready`; once a week (Thursday) `scripts/batch-prs.sh` builds one batch PR, which is merged by hand with **"Create a merge commit"**. Exceptions (site broken, security, time-sensitive content) merge alone. Full process: `docs/batch-merges.md`.
 - Conventional commits (`feat:`, `fix:`, `perf:`, `docs:`, `test:`, `refactor:`); put the story ID in the subject when there is one (e.g. `FIX-NEON-COMPUTE-CACHING-001`).
 - Track work in `prd.md` (a story under "Active Stories") before implementing.
@@ -122,6 +122,7 @@ import Component from "@/app/components/Component"
 
 ## Security
 
+- **New outside scripts, images or embeds need adding to the Content-Security-Policy** in `next.config.ts`, or browsers block them.
 - **Every Server Action is a public endpoint**, whichever page uses it. A new action or API route must check a key or token in its first statement, or be listed with a reason in `scripts/validate/public-surface-check.mjs` (runs as a gate and before every build). The site has no sign-in, so operator tools go in the transcriber's dashboard and call the keyed `/api/admin/*` routes.
 
 Before committing each iteration, check and improve security:
